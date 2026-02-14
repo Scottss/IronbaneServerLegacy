@@ -84,7 +84,8 @@ var Server = Class.extend({
         app.passport = passport; // convienience
 
         app.configure(function() {
-            var sessionStore = new MySQLStore({client: db});
+            // Legacy compatibility: use in-memory sessions on this host.
+            var sessionStore = new express.session.MemoryStore();
 
             app.use(express.favicon(config.get('buildTarget') + "game/favicon.ico")); // todo: move to common
             app.use(express.compress());
